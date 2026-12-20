@@ -21,10 +21,28 @@ function App() {
   */
 
 
+
+
+  const[num,setNum]=useState(0)
+  let ans=0;
+
+  
+
   let x=1;
   const handleadd=()=>{
-    x=x+1;
-    console.log(x);
+      
+    setNum(()=>{
+      
+
+
+      if(num==10){
+        ans=num;
+        
+      }
+      return num+1;
+      
+      
+    })
   }
 
   return (
@@ -43,7 +61,8 @@ function App() {
 }
 
 
-<h1>{x}</h1>
+<h1>{num}</h1>
+<h1>{ans}</h1>
 
 <button onClick={handleadd}>Add</button>
 
