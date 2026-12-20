@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
@@ -7,6 +7,7 @@ import Hello from './Components/Hello'
 import Welcome from './Components/Welcome'
 import User from './Components/User'
 import { use } from 'react'
+import List from './Components/List'
 
 function App() {
 
@@ -14,7 +15,11 @@ function App() {
   const[number,setNumber]=useState(0)
   const[dark,setDark]=useState(false)
 
+  const getItems=useCallback(()=>{
+    return[number+1,number+2,number+3];
+  },[number])
 
+/*
   function slowfunction(num){
      
     for(let i=0;i<100000000;i++){}
@@ -24,6 +29,8 @@ function App() {
      
     return slowfunction(number);
   },[number])
+
+  */
 
   const themeStyles={
 
@@ -110,14 +117,14 @@ function App() {
 
 */}
 
+  <div  style={themeStyles}>
 
-
-   <input type="number"  value={number} onChange={(event)=>setNumber(event.target.value)}/>
+   <input type="number"  value={number} onChange={(event)=>setNumber(parseInt(event.target.value))}/>
 
    <button onClick={()=>setDark((curr)=>!curr)}>Toggle theme</button>
-   <div style={themeStyles}>{doublenumber}</div>
-
-
+   
+      <List getItems={getItems}/>
+</div>
      </div>
     </>
   )
