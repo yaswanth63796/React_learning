@@ -10,6 +10,7 @@ import User from './Components/User'
 function App() {
       
 
+  /*
   const obj={
     name:"yaswanth",
     gender:"male",
@@ -17,11 +18,20 @@ function App() {
     salary:2000,
     college:"Sri eshwar college of Engineering"
   };
+  */
+
+
+  let x=1;
+  const handleadd=()=>{
+    x=x+1;
+    console.log(x);
+  }
 
   return (
     <>
      <div>
-
+{
+  /*
       <Hello/>
       <br></br>
       <Welcome/>
@@ -29,6 +39,14 @@ function App() {
       <br></br>
 
       <User {...obj}/>
+      */
+}
+
+
+<h1>{x}</h1>
+
+<button onClick={handleadd}>Add</button>
+
      </div>
     </>
   )
