@@ -28,7 +28,7 @@ function App() {
 
       <br></br>
 
-      <User  name={obj.name} gender={obj.gender} age={obj.age} salary={obj.salary} college={obj.college}/>
+      <User {...obj}/>
      </div>
     </>
   )
