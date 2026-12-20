@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
@@ -23,27 +23,18 @@ function App() {
 
 
 
-  const[num,setNum]=useState(0)
-  let ans=0;
+  const[num,setNum]=useState(100)
+    const[num1,setNum1]=useState(1000)
 
   
 
-  let x=1;
-  const handleadd=()=>{
-      
-    setNum(()=>{
-      
+    useEffect(()=>{
+       ///setNum(200);
+       console.log("useffect");
+    },[num])
 
-
-      if(num==10){
-        ans=num;
-        
-      }
-      return num+1;
-      
-      
-    })
-  }
+    
+  
 
   return (
     <>
@@ -62,9 +53,14 @@ function App() {
 
 
 <h1>{num}</h1>
-<h1>{ans}</h1>
 
-<button onClick={handleadd}>Add</button>
+
+<button onClick={()=>setNum((curr)=>curr+1)} >Add</button>
+
+<h1>{num1}</h1>
+
+<button onClick={()=>setNum1((curr)=>curr+1)}>Add</button>
+
 
      </div>
     </>
