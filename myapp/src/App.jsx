@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
@@ -9,6 +9,28 @@ import User from './Components/User'
 import { use } from 'react'
 
 function App() {
+
+
+  const[number,setNumber]=useState(0)
+  const[dark,setDark]=useState(false)
+
+
+  function slowfunction(num){
+     
+    for(let i=0;i<100000000;i++){}
+      return num*2;
+  }
+  const doublenumber=useMemo(()=>{
+     
+    return slowfunction(number);
+  },[number])
+
+  const themeStyles={
+
+      backgroundColor:dark ? "black"  :  "white",
+      color:dark ? "white" : "black"
+
+  }
       
 
   /*
@@ -34,7 +56,7 @@ function App() {
        console.log("useffect");
     },[num])
 
-    */
+    
 
     const[input,setInput]=useState("")
     console.log("getting renderend");
@@ -46,7 +68,7 @@ function App() {
          
     }
     
-   /*
+   
     useEffect(()=>{
       inputRef.current=input
     },[input])
@@ -76,8 +98,7 @@ function App() {
 <h1>{num1}</h1>
 
 <button onClick={()=>setNum1((curr)=>curr+1)}>Add</button>
-*/
-}
+
 
 
 <h1>Input</h1>
@@ -87,7 +108,14 @@ function App() {
 <p>my name is{inputRef.current}</p>
 <button onClick={display}>show</button>
 
+*/}
 
+
+
+   <input type="number"  value={number} onChange={(event)=>setNumber(event.target.value)}/>
+
+   <button onClick={()=>setDark((curr)=>!curr)}>Toggle theme</button>
+   <div style={themeStyles}>{doublenumber}</div>
 
 
      </div>
