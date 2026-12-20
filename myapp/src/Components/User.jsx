@@ -1,13 +1,16 @@
 import React from "react";
 
-function User(props){
+function User({name,age,gender,salary}){
 
     return(
 <div>
 
-   <h1>{props.name}</h1>
-   <h1>{props.age}</h1>
-   <h1>{props.gender}</h1>
+   <h1>{name}</h1>
+   <h1>{age}</h1>
+   <h1>{salary}</h1>
+   <h1>{gender}</h1>
+   
+   
 </div>
     )
 }
